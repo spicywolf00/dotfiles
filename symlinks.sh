@@ -5,7 +5,7 @@ git submodule init
 git submodule update
 
 dir=$(pwd)
-files="$(find -maxdepth 1 -type f -not -name symlinks.sh -not -name .gitmodules -nor -name LICENSE -not -name README.md -not -name shellrc.common | sed -e"s/^.\///" | grep -v -e "~$)"
+files="$(find -maxdepth 1 -type f -not -name symlinks.sh -not -name .gitmodules -not -name LICENSE -not -name README.md -not -name shellrc.common | sed -e"s/^.\///" | grep -v -e "~$")"
 config="$(ls config | grep -v -e "~$")"
 vim="$(ls vim | grep -v -e "~$")"
 
@@ -14,7 +14,6 @@ for file in $files; do
     rm -rf ~/.$file
     ln -s $dir/$file ~/.$file
 done
-rm ~/..gitignore
 
 echo "config"
 for file in $config; do
