@@ -1,0 +1,30 @@
+[color]
+    ui = always
+[push]
+    default = matching
+[core]
+    excludesfile = ~/.config/dotfiles/git/gitignore
+[http]
+    sslVerify = false
+[credential]
+    helper = cache --timeout=86400
+[clean]
+    requireForce = false
+[diff]
+    tool = vimdiff
+[pull]
+    rebase = false
+[init]
+    defaultBranch = main
+[gpg]
+    format = ssh
+[user]
+    signingkey = ~/.ssh/id_ed25519
+    name = Simon Budweth
+[commit]
+    gpgsign = true
+[include]
+    path = ~/.gitconfig.local
+[remote "origin"]
+    prune = true
+
