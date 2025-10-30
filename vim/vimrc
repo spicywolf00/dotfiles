@@ -5,6 +5,7 @@ call plug#begin()
 
 Plug 'nathangrigg/vim-beancount'
 Plug 'altercation/vim-colors-solarized'
+Plug 'preservim/nerdtree'
 
 call plug#end()
 
@@ -51,8 +52,16 @@ filetype plugin on
 filetype indent on
 syntax enable
 
+" mappings
+let mapleader = ','
+
 " beancount
 let beancount_root = '/home/spiho/finance/main.bean'
+
+" NERDTree
+nnoremap <leader>n :NERDTreeToggle<CR>
+" Close the tab if NERDTree is the only window remaining in it.
+autocmd BufEnter * if winnr('$') == 1 && exists('b:NERDTree') && b:NERDTree.isTabTree() | call feedkeys(":quit\<CR>:\<BS>") | endif
 
 " colors
 set background=dark
