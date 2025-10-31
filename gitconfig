@@ -20,7 +20,8 @@
     format = ssh
 [user]
     signingkey = ~/.ssh/id_ed25519
-    name = Simon Budweth
+	name = Simon Budweth
+    email = git@budweth.net
 [commit]
     gpgsign = true
 [include]

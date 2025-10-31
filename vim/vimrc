@@ -3,10 +3,11 @@ set nocompatible
 " load plugins
 call plug#begin()
 
-Plug 'nathangrigg/vim-beancount'
 Plug 'altercation/vim-colors-solarized'
 Plug 'preservim/nerdtree'
-
+Plug 'vim-airline/vim-airline'
+Plug 'vim-airline/vim-airline-themes'
+Plug 'tpope/vim-fugitive'
 call plug#end()
 
 set autochdir 			" cd to current file
@@ -55,18 +56,22 @@ syntax enable
 " mappings
 let mapleader = ','
 
-" beancount
-let beancount_root = '/home/spiho/finance/main.bean'
-
 " NERDTree
 nnoremap <leader>n :NERDTreeToggle<CR>
 " Close the tab if NERDTree is the only window remaining in it.
 autocmd BufEnter * if winnr('$') == 1 && exists('b:NERDTree') && b:NERDTree.isTabTree() | call feedkeys(":quit\<CR>:\<BS>") | endif
 
+
 " colors
 set background=dark
 let g:solarized_termcolors=256
 colorscheme solarized
+
+" airline
+let g:airline_powerline_fonts = 1
+let g:airline#extensions#tabline#enabled = 1 " Enable the list of buffers
+let g:airline#extensions#branch#enabled=1
+let g:airline_section_z = "%3p%% %l:%c"
 
 " local settings
 if filereadable(expand("~/.vim/vimrc.local"))
