@@ -1,0 +1,236 @@
+{
+	"layer": "top", // Waybar at top layer
+	"position": "top", // Waybar position (top|bottom|left|right)
+	"spacing": 0,
+	"margin-top": 0,
+	"margin-left": 10,
+	"margin-right": 10,
+    "margin-botton": -10,
+	"modules-left": [ 
+		"hyprland/workspaces",
+        "custom/uptime",
+        "cpu",
+        "custom/music-button"
+	],
+	"modules-center": [ 
+        "clock"
+	],
+	"modules-right": [
+        "custom/update",
+		"network", 
+		"pulseaudio",
+		"backlight",
+		"battery",
+		"custom/notifications",
+		"custom/power"
+	],
+	"custom/launcher": {
+		"format": "{}",
+		"tooltip": true,
+		"exec": "echo '{\"text\":\"💧\",\"tooltip\":\"Drun | Run\"}'",
+		"return-type": "json",
+		"on-click": "pkill tofi || sleep 0.15 && tofi-drun -c ~/.config/tofi/tofi.clip.conf",
+		"on-click-right": "pkill tofi || sleep 0.15 && tofi-run -c ~/.config/tofi/tofi.clip.conf"
+	},
+    "custom/uptime": {
+        "format": "{}",
+        "format-icon": [""], 
+        "tooltip": false,
+        "interval": 1600,
+        "exec": "$HOME/.config/waybar/scripts/uptime.sh"
+    },
+	"hyprland/workspaces": {
+		// "format": "{icon} {name}",
+		"format": "{icon}{name}",
+		"format-icons": {
+            "active": " ● ",
+            "default": " ○ "
+		},
+		"on-click": "activate",
+        "persistent-workspaces": {
+            "*": [1,2,3,4,5]
+        }
+	}, 
+	"cpu": {
+        	"format": "󰻠 {usage}%",
+        	"tooltip": true,
+        	"on-click": "kitty --start-as=fullscreen --title all_is_kitty sh -c 'btop'",
+        	"interval": 2
+    	},
+	"memory": {
+		"format": " {}%",
+		"tooltip": true,
+		"on-click": "kitty --start-as=fullscreen --title all_is_kitty sh -c 'btop'",
+		"interval": 2
+	},
+	"temperature": {
+		// "thermal-zone": 2,
+		// "hwmon-path": "/sys/class/hwmon/hwmon2/temp1_input",
+		"critical-threshold": 40,
+		"format-critical": "{icon} {temperatureC}°C",
+		"format": "{icon} {temperatureC}°C",
+		"format-icons": [
+			"",
+			"",
+			""
+		],
+		"tooltip": true,
+		"on-click": "kitty --start-as=fullscreen --title all_is_kitty sh -c 'btop'",
+		"interval": 2
+	},
+	"disk": {
+		"format": " {percentage_used}% ({free})",
+		"tooltip": true,
+		"on-click": "kitty --start-as=fullscreen --title all_is_kitty sh -c 'btop'",
+		"interval": 2
+	},
+    "custom/update": {
+        "exec": "$HOME/.config/waybar/scripts/system-update.sh",
+        "return-type": "json",
+        "format": "{}",
+        "on-click": "$HOME/.config/waybar/scripts/system-update.sh up",
+        "interval": 30,
+        "min-length": 1,
+        "max-length": 1
+    },
+    "custom/music-button": {
+        "format": "",
+        "tooltip": true,
+        "exec": "playerctl metadata --format '{{artist}} - {{title}}' 2>/dev/null || echo 'No music playing'",
+        "interval": 2,
+        "on-click": "playerctl play-pause",
+        "on-click-right": "playerctl next",
+        "on-click-middle": "playerctl previous"
+    },
+	"hyprland/window": {
+		"format": "{}",
+		"separate-outputs": true,
+		"max-length": 35
+	},
+	"network": {
+		// "interface": "wlp2*", // (Optional) To force the use of this interface
+		"format": "󰔰 {bandwidthTotalBytes}",
+		"format-disconnected": "{icon} (No Internet)",
+		"format-linked": "󰌸 {ifname} (No IP)",
+		"format-alt": " {bandwidthUpBytes} |  {bandwidthDownBytes}",
+		"tooltip-format": "{ifname}: {ipaddr}/{cidr}  {gwaddr}",
+		"tooltip-format-wifi": "{icon} {essid} ({signalStrength}%)",
+		"tooltip-format-ethernet": "{icon} {ipaddr}/{cidr}",
+		"tooltip-format-disconnected": "{icon} Disconnected",
+		"on-click-right": "nm-connection-editor",
+		"format-icons": {
+			"ethernet": "󰈀",
+			"disconnected": "⚠",
+			"wifi": [
+				"󰖪",
+				"󰖩"
+		    ]
+		},
+		"interval": 2
+	},
+	"pulseaudio": {
+		// "scroll-step": 1, // %, can be a float
+		"format": "{icon} {volume}%", // {format_source}
+		"format-bluetooth": "{icon} {volume}%", // {format_source}
+		"format-bluetooth-muted": "", // {format_source}
+		"format-muted": "", // {format_source}
+		"format-source": "{volume}% ",
+		"format-source-muted": "",
+		"format-icons": {
+			"headphones": "󰋌",
+			"handsfree": "󰋌",
+			"headset": "󰋌",
+			"phone": "",
+			"portable": "",
+			"car": " ",
+			"default": [
+				"󰕿",
+				"󰖀",
+				"󰕾"
+			]
+		},
+		"on-click": "pavucontrol",
+	},
+	"backlight": {
+		// "device": "acpi_video1",
+		"format": "{icon} {percent}%",
+		"format-icons": [
+			"",
+			"",
+			"",
+			"",
+			"",
+			"",
+			"",
+			"",
+			""
+		],
+		"on-scroll-up": "brightnessctl set +10",
+		"on-scroll-down": "brightnessctl set 10-",
+		"interval": 2
+	},
+	"battery": {
+		"states": {
+			"good": 95,
+			"warning": 30,
+			"critical": 15
+		},
+		"format": "{icon} {}",
+		"format-charging": "<b>{icon} </b>",
+		"format-full": "<span color='#82A55F'><b>{icon}</b></span>",
+		"format-icons": [
+			"󰁻",
+			"󰁼",
+			"󰁾",
+			"󰂀",
+			"󰂂",
+			"󰁹"
+		],
+		"tooltip-format": "{timeTo} {capacity} % | {power} W"
+	},
+	"custom/notifications": {
+		"tooltip": false,
+		"format": "{icon}",
+		"format-icons": {
+			"notification": "<span foreground='red'><sup></sup></span>",
+			"none": "",
+			"dnd-notification": "<span foreground='red'><sup></sup></span>",
+			"dnd-none": ""
+		},
+		"return-type": "json",
+		"exec-if": "which swaync-client",
+		"exec": "swaync-client -swb",
+		"on-click": "sleep 0.15 && swaync-client -t -sw",
+		"on-click-right": "sleep 0.15 && swaync-client -d -sw",
+		"escape": true
+	},
+	"clock": {
+		"timezone": "Europe/Berlin",
+        "tooltip": false,
+        "format": "{:%H:%M:%S - %A, %d}",
+        "interval": 1
+	},
+	"idle_inhibitor": {
+		"format": "{icon}",
+		"format-icons": {
+			"activated": "",
+			"deactivated": ""
+		},
+		"tooltip": "true"
+	},
+	"custom/power": {
+		"format": "{}",
+		// "exec": "~/.scripts/tools/expand power",
+		"exec": "echo '{\"text\":\"⏻\",\"tooltip\":\"Power\"}'",
+		"return-type": "json",
+		"on-click": "~/.config/wlogout/launch.sh"
+	},
+	"custom/updates": {
+		"format": "󰚰 {}",
+		"interval": 3600,                     // every hour
+		"exec": "~/.config/waybar/scripts/updatecheck",       // # of updates
+		"return-type": "json",
+		"exec-if": "exit 0",
+		"signal": 8
+	}
+}
